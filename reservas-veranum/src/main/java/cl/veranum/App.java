@@ -1,6 +1,7 @@
 package cl.veranum;
 
 import java.io.IOException;
+import java.net.URL;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -8,17 +9,17 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/**
- * JavaFX App
- */
 public class App extends Application {
 
     private static Scene scene;
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("reservas-view"), 640, 480);
+        Parent root = loadFXML("reservas-view");
+        scene = new Scene(root);
+        stage.setTitle("Hotel Veranum - Reservas");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 
@@ -27,12 +28,16 @@ public class App extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        String ruta = "/cl/veranum/view/" + fxml + ".fxml";
+        URL url = App.class.getResource(ruta);
+        if (url == null) {
+            throw new IOException("No se encontró el archivo FXML en: " + ruta);
+        }
+        FXMLLoader fxmlLoader = new FXMLLoader(url);
         return fxmlLoader.load();
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }
