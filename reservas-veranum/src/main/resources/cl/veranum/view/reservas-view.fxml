@@ -1,9 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx/21"
-           xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Prueba FXML - Hotel Veranum"/>
-</StackPane>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.veranum.controller.ReservaController">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <top>
+        <VBox spacing="6">
+            <padding>
+                <Insets bottom="10"/>
+            </padding>
+            <Label text="Hotel Veranum - Gestión de Reservas"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                <TableColumn fx:id="colRut" text="RUT" prefWidth="110"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="180"/>
+                <TableColumn fx:id="colNoches" text="Noches" prefWidth="80"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                <TableColumn fx:id="colTotal" text="Total" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="12"/>
+            </padding>
+
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110" prefWidth="130"/>
+                    <ColumnConstraints minWidth="150" prefWidth="200"/>
+                    <ColumnConstraints minWidth="110" prefWidth="130"/>
+                    <ColumnConstraints minWidth="150" prefWidth="200"/>
+                </columnConstraints>
+
+                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cbTipo" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Código:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: VER-1004" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtRut" promptText="Ej: 12345678" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Cliente:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtNombreCliente" promptText="Nombre completo" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Noches:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtNoches" promptText="Ej: 3" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Tarifa base:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtTarifaBase" promptText="Ej: 55000" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <ComboBox fx:id="cbEstado" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <CheckBox fx:id="chkIncluyeDesayuno" text="Incluye desayuno" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                <CheckBox fx:id="chkAccesoSpa" text="Acceso a spa" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+                <Label text="Huéspedes (Suite):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtCantidadHuespedes" promptText="1 a 6" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar"/>
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+
+            <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

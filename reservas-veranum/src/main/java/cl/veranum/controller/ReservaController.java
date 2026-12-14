@@ -112,7 +112,10 @@ public class ReservaController {
         enEdicion = seleccionada;
         cbTipo.setValue(seleccionada.getTipoHabitacion());
         cbTipo.setDisable(true);
-        txtCodigo.setText(seleccionada.getCodigoReserva());
+        if (txtCodigo != null) {
+            txtCodigo.setText(seleccionada.getCodigoReserva());
+            txtCodigo.setDisable(true);
+        }
         txtRut.setText(String.valueOf(seleccionada.getRutCliente()));
         txtNombreCliente.setText(seleccionada.getNombreCliente());
         txtNoches.setText(String.valueOf(seleccionada.getNoches()));
@@ -127,7 +130,7 @@ public class ReservaController {
         }
         btnRegistrar.setText("Guardar cambios");
         btnCancelar.setDisable(false);
-        txtCodigo.requestFocus();
+        txtRut.requestFocus();
         mostrarInfo("Editando " + describir(seleccionada) + ". Modifica los datos y presiona Guardar cambios.");
     }
 
@@ -170,10 +173,7 @@ public class ReservaController {
         if (tipo == null || tipo.isBlank()) {
             throw new IllegalArgumentException("Selecciona el tipo de habitación.");
         }
-        String codigo = txtCodigo.getText() == null ? "" : txtCodigo.getText().trim();
-        if (codigo.isEmpty()) {
-            throw new IllegalArgumentException("Código: no puede estar vacío.");
-        }
+        String codigo = generarCodigoReserva(tipo);
         String nombreCliente = txtNombreCliente.getText() == null ? "" : txtNombreCliente.getText().trim();
         if (nombreCliente.isEmpty()) {
             throw new IllegalArgumentException("Cliente: no puede estar vacío.");
@@ -192,6 +192,15 @@ public class ReservaController {
             return new ReservaSuite(0, codigo, rut, nombreCliente, noches, tarifaBase, estado, accesoSpa, huespedes);
         }
         return new ReservaEstandar(0, codigo, rut, nombreCliente, noches, tarifaBase, estado, chkIncluyeDesayuno.isSelected());
+    }
+
+    private String generarCodigoReserva(String tipo) {
+        if (enEdicion != null) {
+            return enEdicion.getCodigoReserva();
+        }
+        String prefijo = "SUITE".equalsIgnoreCase(tipo) ? "VER-S-" : "VER-E-";
+        long correlativo = (System.currentTimeMillis() % 900000) + 100000;
+        return prefijo + correlativo;
     }
 
     private int leerEntero(String texto, String mensajeError) {
@@ -224,7 +233,11 @@ public class ReservaController {
         enEdicion = null;
         cbTipo.setDisable(false);
         cbTipo.setValue(null);
-        txtCodigo.clear();
+        if (txtCodigo != null) {
+            txtCodigo.clear();
+            txtCodigo.setDisable(true);
+            txtCodigo.setPromptText("Automático");
+        }
         txtRut.clear();
         txtNombreCliente.clear();
         txtNoches.clear();

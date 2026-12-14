@@ -17,6 +17,10 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         Parent root = loadFXML("reservas-view");
         scene = new Scene(root);
+        var css = App.class.getResource("/cl/veranum/view/estilo.css");
+        if (css != null) {
+            scene.getStylesheets().add(css.toExternalForm());
+        }
         stage.setTitle("Hotel Veranum - Reservas");
         stage.setScene(scene);
         stage.setMaximized(true);
