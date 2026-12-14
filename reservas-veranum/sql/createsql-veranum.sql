@@ -29,11 +29,17 @@ CREATE TABLE reserva (
     noches INT NOT NULL,
     tarifa_base INT NOT NULL,
     estado VARCHAR(20) NOT NULL DEFAULT 'CONFIRMADA',
-    -- Atributo específico de Habitación Estándar
+
+
+    -- Atributo especifico de Habitación Estándar
     incluye_desayuno BOOLEAN NULL,
-    -- Atributos específicos de Suite Ejecutiva
+
+
+    -- Atributos especificos de Suite Ejecutiva
     acceso_spa BOOLEAN NULL,
     cantidad_huespedes INT NULL
+
+
 );
 
 
@@ -95,7 +101,7 @@ INSERT INTO cliente (rut_cliente, nombre_cliente) VALUES
 ('15.987.654-3', 'Matías Soto'),
 ('18.456.123-K', 'Fernanda Díaz');
 
--- 2. Luego la tabla reservaS
+-- 2. Luego la tabla reservas
 INSERT INTO reserva (codigo_reserva, id_tipo, rut_cliente, noches, tarifa_base, estado, incluye_desayuno, acceso_spa, cantidad_huespedes)VALUES
 ('VER-1001', 1, '12.345.678-9', 3, 55000, 'CONFIRMADA', TRUE, NULL, NULL),
 ('VER-1002', 2, '15.987.654-3', 2, 110000, 'CHECK_IN', NULL, TRUE, 2),
